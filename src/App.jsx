@@ -1,19 +1,22 @@
-import { useEffect, useState } from 'react';
-import { tccsApi } from './api/client';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout';
+import Placeholder from './pages/Placeholder';
 
 export default function App() {
-  const [total, setTotal] = useState(null);
-  const [erro, setErro] = useState(null);
-
-  useEffect(() => {
-    tccsApi.list().then((lista) => setTotal(lista.length)).catch((err) => setErro(err.message));
-  }, []);
-
   return (
-    <main style={{ fontFamily: 'Inter, sans-serif', padding: 32 }}>
-      <h1>Gestão de TCCs</h1>
-      {erro && <p style={{ color: 'crimson' }}>{erro}</p>}
-      {total !== null && <p>Conectado à API: {total} TCCs cadastrados.</p>}
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Placeholder title="Dashboard" />} />
+          <Route path="tccs" element={<Placeholder title="TCCs" />} />
+          <Route path="quadro" element={<Placeholder title="Quadro de status" />} />
+          <Route path="alunos" element={<Placeholder title="Alunos" />} />
+          <Route path="professores" element={<Placeholder title="Professores" />} />
+          <Route path="cursos" element={<Placeholder title="Cursos" />} />
+          <Route path="departamentos" element={<Placeholder title="Departamentos" />} />
+          <Route path="unidades" element={<Placeholder title="Unidades acadêmicas" />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
