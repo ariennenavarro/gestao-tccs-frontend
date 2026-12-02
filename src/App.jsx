@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import { DataProvider } from './context/DataContext';
 import { ToastProvider } from './context/ToastContext';
+import EntityPage from './pages/EntityPage';
 import Placeholder from './pages/Placeholder';
 
 export default function App() {
@@ -14,11 +15,11 @@ export default function App() {
               <Route index element={<Placeholder title="Dashboard" />} />
               <Route path="tccs" element={<Placeholder title="TCCs" />} />
               <Route path="quadro" element={<Placeholder title="Quadro de status" />} />
-              <Route path="alunos" element={<Placeholder title="Alunos" />} />
-              <Route path="professores" element={<Placeholder title="Professores" />} />
-              <Route path="cursos" element={<Placeholder title="Cursos" />} />
-              <Route path="departamentos" element={<Placeholder title="Departamentos" />} />
-              <Route path="unidades" element={<Placeholder title="Unidades acadêmicas" />} />
+              <Route path="alunos" element={<EntityPage key="alunos" entity="alunos" />} />
+              <Route path="professores" element={<EntityPage key="professores" entity="professores" />} />
+              <Route path="cursos" element={<EntityPage key="cursos" entity="cursos" />} />
+              <Route path="departamentos" element={<EntityPage key="departamentos" entity="departamentos" />} />
+              <Route path="unidades" element={<EntityPage key="unidades" entity="unidades" />} />
             </Route>
           </Routes>
         </DataProvider>
