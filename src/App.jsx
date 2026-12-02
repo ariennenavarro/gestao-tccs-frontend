@@ -6,6 +6,7 @@ import AlunoPage from './pages/AlunoPage';
 import EntityPage from './pages/EntityPage';
 import Placeholder from './pages/Placeholder';
 import ProfessorPage from './pages/ProfessorPage';
+import TccDetailPage from './pages/TccDetailPage';
 import TccFormPage from './pages/TccFormPage';
 import TccListPage from './pages/TccListPage';
 
@@ -19,7 +20,7 @@ export default function App() {
               <Route index element={<Placeholder title="Dashboard" />} />
               <Route path="tccs" element={<TccListPage />} />
               <Route path="tccs/novo" element={<TccFormPage />} />
-              <Route path="tccs/:id" element={<Placeholder title="Detalhes do TCC" />} />
+              <Route path="tccs/:id" element={<TccDetailPage />} />
               <Route path="tccs/:id/editar" element={<TccFormPage key="editar" />} />
               <Route path="quadro" element={<Placeholder title="Quadro de status" />} />
               <Route path="alunos" element={<EntityPage key="alunos" entity="alunos" />} />
