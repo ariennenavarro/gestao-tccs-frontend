@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import { DataProvider } from './context/DataContext';
 import { ToastProvider } from './context/ToastContext';
 import AlunoPage from './pages/AlunoPage';
+import BoardPage from './pages/BoardPage';
 import EntityPage from './pages/EntityPage';
 import Placeholder from './pages/Placeholder';
 import ProfessorPage from './pages/ProfessorPage';
@@ -22,7 +23,7 @@ export default function App() {
               <Route path="tccs/novo" element={<TccFormPage />} />
               <Route path="tccs/:id" element={<TccDetailPage />} />
               <Route path="tccs/:id/editar" element={<TccFormPage key="editar" />} />
-              <Route path="quadro" element={<Placeholder title="Quadro de status" />} />
+              <Route path="quadro" element={<BoardPage />} />
               <Route path="alunos" element={<EntityPage key="alunos" entity="alunos" />} />
               <Route path="alunos/:id" element={<AlunoPage />} />
               <Route path="professores" element={<EntityPage key="professores" entity="professores" />} />
