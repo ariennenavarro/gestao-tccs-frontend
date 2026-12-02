@@ -97,6 +97,7 @@ export const alunosApi = createResource('alunos');
 export const professoresApi = createResource('professores');
 export const tccsApi = {
   ...createResource('tccs'),
+  estatisticas: () => api.get('/tccs/estatisticas/'),
   alterarStatus: (id, status) => api.patch(`/tccs/${id}/`, { status }),
   salvarComArquivo: (id, formData, onProgress) =>
     uploadWithProgress(id ? `/tccs/${id}/` : '/tccs/', id ? 'PATCH' : 'POST', formData, onProgress),

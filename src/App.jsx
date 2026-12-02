@@ -4,8 +4,8 @@ import { DataProvider } from './context/DataContext';
 import { ToastProvider } from './context/ToastContext';
 import AlunoPage from './pages/AlunoPage';
 import BoardPage from './pages/BoardPage';
+import DashboardPage from './pages/DashboardPage';
 import EntityPage from './pages/EntityPage';
-import Placeholder from './pages/Placeholder';
 import ProfessorPage from './pages/ProfessorPage';
 import TccDetailPage from './pages/TccDetailPage';
 import TccFormPage from './pages/TccFormPage';
@@ -18,7 +18,7 @@ export default function App() {
         <DataProvider>
           <Routes>
             <Route element={<Layout />}>
-              <Route index element={<Placeholder title="Dashboard" />} />
+              <Route index element={<DashboardPage />} />
               <Route path="tccs" element={<TccListPage />} />
               <Route path="tccs/novo" element={<TccFormPage />} />
               <Route path="tccs/:id" element={<TccDetailPage />} />

@@ -1,0 +1,32 @@
+/* ---------- Dashboard ---------- */
+
+.kpi-with-icon {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: inherit;
+}
+
+.kpi-link {
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.kpi-link:hover {
+  border-color: var(--primary);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.kpi-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.kpi-icon-green { color: var(--st-approved); background: var(--st-approved-bg); }
+.kpi-icon-blue { color: var(--accent); background: var(--accent-soft); }
+.kpi-icon-amber { color: var(--st-sent); background: var(--st-sent-bg); }
+.kpi-icon-red { color: var(--st-rejected); background: var(--st-rejected-bg); }

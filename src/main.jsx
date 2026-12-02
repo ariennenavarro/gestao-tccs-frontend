@@ -10,6 +10,7 @@ import './styles/tcc-form.css';
 import './styles/upload.css';
 import './styles/detail.css';
 import './styles/board.css';
+import './styles/dashboard.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
