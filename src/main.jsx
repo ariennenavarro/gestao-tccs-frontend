@@ -6,6 +6,7 @@ import './styles/toast.css';
 import './styles/components.css';
 import './styles/status.css';
 import './styles/profile.css';
+import './styles/tcc-form.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
