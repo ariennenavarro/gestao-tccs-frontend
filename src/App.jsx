@@ -2,8 +2,10 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import { DataProvider } from './context/DataContext';
 import { ToastProvider } from './context/ToastContext';
+import AlunoPage from './pages/AlunoPage';
 import EntityPage from './pages/EntityPage';
 import Placeholder from './pages/Placeholder';
+import ProfessorPage from './pages/ProfessorPage';
 import TccListPage from './pages/TccListPage';
 
 export default function App() {
@@ -20,7 +22,9 @@ export default function App() {
               <Route path="tccs/:id/editar" element={<Placeholder title="Editar TCC" />} />
               <Route path="quadro" element={<Placeholder title="Quadro de status" />} />
               <Route path="alunos" element={<EntityPage key="alunos" entity="alunos" />} />
+              <Route path="alunos/:id" element={<AlunoPage />} />
               <Route path="professores" element={<EntityPage key="professores" entity="professores" />} />
+              <Route path="professores/:id" element={<ProfessorPage />} />
               <Route path="cursos" element={<EntityPage key="cursos" entity="cursos" />} />
               <Route path="departamentos" element={<EntityPage key="departamentos" entity="departamentos" />} />
               <Route path="unidades" element={<EntityPage key="unidades" entity="unidades" />} />

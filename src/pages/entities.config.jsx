@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Avatar from '../components/Avatar';
 import { alunosApi, cursosApi, departamentosApi, professoresApi, unidadesApi } from '../api/client';
 
 export const entities = {
@@ -12,7 +13,15 @@ export const entities = {
     searchPlaceholder: 'Buscar por nome ou matrícula...',
     deleteWarning: 'Os TCCs deste aluno também serão excluídos.',
     columns: ({ maps, tccCount }) => [
-      { key: 'nome', label: 'Nome', render: (a) => <span className="cell-title">{a.nome}</span> },
+      {
+        key: 'nome',
+        label: 'Nome',
+        render: (a) => (
+          <Link to={`/alunos/${a.id}`} className="person-link cell-title">
+            <Avatar nome={a.nome} /> {a.nome}
+          </Link>
+        ),
+      },
       { key: 'matricula', label: 'Matrícula', render: (a) => <span className="mono">{a.matricula}</span> },
       {
         key: 'curso',
@@ -51,7 +60,15 @@ export const entities = {
     searchPlaceholder: 'Buscar por nome...',
     deleteWarning: 'Os TCCs em que este professor é orientador ou membro da banca também serão excluídos.',
     columns: ({ maps, tccCount }) => [
-      { key: 'nome', label: 'Nome', render: (p) => <span className="cell-title">{p.nome}</span> },
+      {
+        key: 'nome',
+        label: 'Nome',
+        render: (p) => (
+          <Link to={`/professores/${p.id}`} className="person-link cell-title">
+            <Avatar nome={p.nome} /> {p.nome}
+          </Link>
+        ),
+      },
       {
         key: 'departamento',
         label: 'Departamento',

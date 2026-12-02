@@ -5,6 +5,7 @@ import './styles/base.css';
 import './styles/toast.css';
 import './styles/components.css';
 import './styles/status.css';
+import './styles/profile.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
