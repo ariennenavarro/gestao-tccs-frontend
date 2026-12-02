@@ -10,6 +10,7 @@ export const entities = {
     dataKey: 'alunos',
     serverSearch: true,
     searchPlaceholder: 'Buscar por nome ou matrícula...',
+    deleteWarning: 'Os TCCs deste aluno também serão excluídos.',
     columns: ({ maps, tccCount }) => [
       { key: 'nome', label: 'Nome', render: (a) => <span className="cell-title">{a.nome}</span> },
       { key: 'matricula', label: 'Matrícula', render: (a) => <span className="mono">{a.matricula}</span> },
@@ -27,6 +28,17 @@ export const entities = {
           tccCount.aluno[a.id] ? <Link to={`/tccs?aluno=${a.id}`}>{tccCount.aluno[a.id]} TCC(s)</Link> : '—',
       },
     ],
+    fields: ({ cursos }) => [
+      { name: 'nome', label: 'Nome completo', required: true },
+      { name: 'matricula', label: 'Matrícula', required: true },
+      {
+        name: 'curso',
+        label: 'Curso',
+        type: 'select',
+        required: true,
+        options: cursos.map((c) => ({ value: c.id, label: `${c.nome} (${c.sigla})` })),
+      },
+    ],
   },
 
   professores: {
@@ -37,6 +49,7 @@ export const entities = {
     dataKey: 'professores',
     serverSearch: true,
     searchPlaceholder: 'Buscar por nome...',
+    deleteWarning: 'Os TCCs em que este professor é orientador ou membro da banca também serão excluídos.',
     columns: ({ maps, tccCount }) => [
       { key: 'nome', label: 'Nome', render: (p) => <span className="cell-title">{p.nome}</span> },
       {
@@ -60,6 +73,16 @@ export const entities = {
           ),
       },
     ],
+    fields: ({ departamentos }) => [
+      { name: 'nome', label: 'Nome completo', required: true },
+      {
+        name: 'departamento',
+        label: 'Departamento',
+        type: 'select',
+        required: true,
+        options: departamentos.map((d) => ({ value: d.id, label: `${d.nome} (${d.sigla})` })),
+      },
+    ],
   },
 
   cursos: {
@@ -70,6 +93,7 @@ export const entities = {
     dataKey: 'cursos',
     searchPlaceholder: 'Buscar por nome, sigla ou código...',
     searchFields: ['nome', 'sigla', 'codigo'],
+    deleteWarning: 'Todos os alunos deste curso e seus TCCs também serão excluídos.',
     columns: ({ alunos }) => [
       { key: 'nome', label: 'Nome', render: (c) => <span className="cell-title">{c.nome}</span> },
       { key: 'sigla', label: 'Sigla', render: (c) => <span className="badge badge-neutral">{c.sigla}</span> },
@@ -81,6 +105,11 @@ export const entities = {
         render: (c) => alunos.filter((a) => a.curso === c.id).length,
       },
     ],
+    fields: () => [
+      { name: 'nome', label: 'Nome', required: true },
+      { name: 'sigla', label: 'Sigla', required: true, maxLength: 10 },
+      { name: 'codigo', label: 'Código', required: true },
+    ],
   },
 
   departamentos: {
@@ -91,6 +120,7 @@ export const entities = {
     dataKey: 'departamentos',
     searchPlaceholder: 'Buscar por nome ou sigla...',
     searchFields: ['nome', 'sigla'],
+    deleteWarning: 'Todos os professores deste departamento e os TCCs ligados a eles também serão excluídos.',
     columns: ({ maps, professores }) => [
       { key: 'nome', label: 'Nome', render: (d) => <span className="cell-title">{d.nome}</span> },
       { key: 'sigla', label: 'Sigla', render: (d) => <span className="badge badge-neutral">{d.sigla}</span> },
@@ -107,6 +137,17 @@ export const entities = {
         render: (d) => professores.filter((p) => p.departamento === d.id).length,
       },
     ],
+    fields: ({ unidades }) => [
+      { name: 'nome', label: 'Nome', required: true },
+      { name: 'sigla', label: 'Sigla', required: true, maxLength: 10 },
+      {
+        name: 'unidade_academica',
+        label: 'Unidade acadêmica',
+        type: 'select',
+        required: true,
+        options: unidades.map((u) => ({ value: u.id, label: `${u.nome} (${u.sigla})` })),
+      },
+    ],
   },
 
   unidades: {
@@ -117,6 +158,7 @@ export const entities = {
     dataKey: 'unidades',
     searchPlaceholder: 'Buscar por nome ou sigla...',
     searchFields: ['nome', 'sigla'],
+    deleteWarning: 'Todos os departamentos desta unidade, seus professores e TCCs também serão excluídos.',
     columns: ({ departamentos }) => [
       { key: 'nome', label: 'Nome', render: (u) => <span className="cell-title">{u.nome}</span> },
       { key: 'sigla', label: 'Sigla', render: (u) => <span className="badge badge-neutral">{u.sigla}</span> },
@@ -126,6 +168,10 @@ export const entities = {
         sortValue: (u) => String(departamentos.filter((d) => d.unidade_academica === u.id).length).padStart(4, '0'),
         render: (u) => departamentos.filter((d) => d.unidade_academica === u.id).length,
       },
+    ],
+    fields: () => [
+      { name: 'nome', label: 'Nome', required: true },
+      { name: 'sigla', label: 'Sigla', required: true, maxLength: 10 },
     ],
   },
 };
