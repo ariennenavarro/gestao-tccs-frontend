@@ -22,4 +22,6 @@ export const SEMESTRES = [
   '2023/1', '2023/2', '2024/1', '2024/2', '2025/1', '2025/2', '2026/1',
 ];
 
+export const MAX_PDF_MB = 20;
+
 export const statusInfo = (value) => STATUS.find((s) => s.value === String(value)) || STATUS[0];

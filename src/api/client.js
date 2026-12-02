@@ -47,6 +47,30 @@ async function request(path, { method = 'GET', body, params } = {}) {
   return data;
 }
 
+// XMLHttpRequest em vez de fetch para conseguir o progresso do upload
+export function uploadWithProgress(path, method, formData, onProgress) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open(method, `${API_URL}${path}`);
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));
+    };
+    xhr.onload = () => {
+      let data = null;
+      try {
+        data = JSON.parse(xhr.responseText);
+      } catch {
+        data = null;
+      }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(data);
+      else reject(new ApiError(xhr.status, data));
+    };
+    xhr.onerror = () =>
+      reject(new ApiError(0, 'Não foi possível conectar à API. Verifique se o backend está rodando.'));
+    xhr.send(formData);
+  });
+}
+
 export const api = {
   get: (path, params) => request(path, { params }),
   post: (path, body) => request(path, { method: 'POST', body }),
@@ -74,4 +98,6 @@ export const professoresApi = createResource('professores');
 export const tccsApi = {
   ...createResource('tccs'),
   alterarStatus: (id, status) => api.patch(`/tccs/${id}/`, { status }),
+  salvarComArquivo: (id, formData, onProgress) =>
+    uploadWithProgress(id ? `/tccs/${id}/` : '/tccs/', id ? 'PATCH' : 'POST', formData, onProgress),
 };

@@ -7,6 +7,7 @@ import './styles/components.css';
 import './styles/status.css';
 import './styles/profile.css';
 import './styles/tcc-form.css';
+import './styles/upload.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

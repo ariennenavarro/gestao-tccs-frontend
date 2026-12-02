@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { tccsApi } from '../api/client';
 import Combobox from '../components/Combobox';
+import FileDropzone, { validatePdf } from '../components/FileDropzone';
 import Icon from '../components/Icon';
 import TagInput from '../components/TagInput';
 import { Field, Loading, PageHeader } from '../components/ui';
@@ -27,7 +28,7 @@ const EMPTY = {
 
 const RESUMO_MIN = 50;
 
-function validate(values) {
+function validate(values, file) {
   const errors = {};
   const required = ['titulo', 'resumo', 'tipo', 'idioma', 'aluno', 'orientador', 'presidente', 'primeiro_membro', 'segundo_membro'];
   required.forEach((k) => {
@@ -53,6 +54,9 @@ function validate(values) {
     if (banca.filter(([, outro]) => outro === v).length > 1) errors[campo] = 'Um professor não pode ocupar duas vagas na banca.';
   });
 
+  const fileError = validatePdf(file);
+  if (fileError) errors.arquivo = fileError;
+
   return errors;
 }
 
@@ -65,9 +69,13 @@ export default function TccFormPage() {
 
   const [searchParams] = useSearchParams();
   const [values, setValues] = useState(() => ({ ...EMPTY, aluno: searchParams.get('aluno') || '' }));
+  const [currentFile, setCurrentFile] = useState(null);
+  const [removeCurrent, setRemoveCurrent] = useState(false);
+  const [file, setFile] = useState(null);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(isEdit);
+  const [progress, setProgress] = useState(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -80,14 +88,15 @@ export default function TccFormPage() {
           ...Object.fromEntries(Object.keys(EMPTY).map((k) => [k, tcc[k] == null ? '' : String(tcc[k])])),
           palavras_chave: tcc.palavras_chave.split(',').map((p) => p.trim()).filter(Boolean),
         });
+        setCurrentFile(tcc.arquivo);
       })
       .catch((err) => toast.error(err.message))
       .finally(() => setLoading(false));
   }, [id]);
 
   useEffect(() => {
-    if (submitted) setErrors(validate(values));
-  }, [values, submitted]);
+    if (submitted) setErrors(validate(values, file));
+  }, [values, file, submitted]);
 
   const alunoOptions = useMemo(
     () =>
@@ -116,10 +125,16 @@ export default function TccFormPage() {
       presidente: !v.presidente || v.presidente === v.orientador ? value : v.presidente,
     }));
 
+  const handleFile = (f) => {
+    setFile(f);
+    const err = validatePdf(f);
+    setErrors((e) => ({ ...e, arquivo: err || undefined }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitted(true);
-    const errs = validate(values);
+    const errs = validate(values, file);
     setErrors(errs);
     if (Object.keys(errs).length) {
       toast.error('Corrija os campos destacados antes de salvar.');
@@ -127,15 +142,17 @@ export default function TccFormPage() {
       return;
     }
 
-    const payload = {
-      ...values,
-      palavras_chave: values.palavras_chave.join(', '),
-      coorientador: values.coorientador || null,
-    };
+    const formData = new FormData();
+    Object.entries(values).forEach(([k, v]) => {
+      formData.append(k, k === 'palavras_chave' ? v.join(', ') : v);
+    });
+    if (file) formData.append('arquivo', file);
+    else if (removeCurrent) formData.append('arquivo', '');
 
     setSaving(true);
+    setProgress(file ? 0 : null);
     try {
-      const saved = isEdit ? await tccsApi.update(id, payload) : await tccsApi.create(payload);
+      const saved = await tccsApi.salvarComArquivo(id, formData, file ? setProgress : undefined);
       reload(['tccs']);
       toast.success(isEdit ? 'TCC atualizado com sucesso.' : 'TCC cadastrado com sucesso.');
       navigate(`/tccs/${saved.id}`);
@@ -144,6 +161,7 @@ export default function TccFormPage() {
         setErrors(Object.fromEntries(Object.entries(err.data).map(([k, v]) => [k, [].concat(v).join(' ')])));
       }
       toast.error(err.message);
+      setProgress(null);
       setSaving(false);
     }
   };
@@ -260,12 +278,35 @@ export default function TccFormPage() {
           </div>
         </div>
 
+        <div className="form-section">
+          <h2>Arquivo do trabalho</h2>
+          <p>Versão em PDF do TCC. Pode ser enviada agora ou depois.</p>
+          <Field error={errors.arquivo}>
+            <FileDropzone
+              file={file}
+              currentUrl={removeCurrent ? null : currentFile}
+              onFile={handleFile}
+              onRemoveCurrent={() => setRemoveCurrent(true)}
+              progress={progress}
+              error={errors.arquivo}
+            />
+          </Field>
+          {removeCurrent && !file && (
+            <p className="field-hint" style={{ marginTop: 8 }}>
+              O arquivo atual será removido ao salvar.{' '}
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setRemoveCurrent(false)}>
+                Manter arquivo
+              </button>
+            </p>
+          )}
+        </div>
+
         <div className="form-footer">
           <Link className="btn" to={isEdit ? `/tccs/${id}` : '/tccs'}>
             Cancelar
           </Link>
           <button className="btn btn-primary" type="submit" disabled={saving}>
-            {saving ? 'Salvando...' : isEdit ? 'Salvar alterações' : 'Cadastrar TCC'}
+            {saving ? (file && progress !== null ? `Enviando... ${progress}%` : 'Salvando...') : isEdit ? 'Salvar alterações' : 'Cadastrar TCC'}
           </button>
         </div>
       </form>
