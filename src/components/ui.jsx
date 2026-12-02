@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Icon from './Icon';
+import { statusInfo } from '../constants';
 
 export function PageHeader({ title, description, children }) {
   return (
@@ -29,6 +30,16 @@ export function EmptyState({ icon = 'search', title, children }) {
       <strong>{title}</strong>
       {children && <span>{children}</span>}
     </div>
+  );
+}
+
+export function StatusBadge({ status }) {
+  const info = statusInfo(status);
+  return (
+    <span className={`badge badge-${info.tone}`}>
+      <span aria-hidden="true">{info.icon}</span>
+      {info.label}
+    </span>
   );
 }
 

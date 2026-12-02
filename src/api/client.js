@@ -71,4 +71,7 @@ export const departamentosApi = createResource('departamentos');
 export const cursosApi = createResource('cursos');
 export const alunosApi = createResource('alunos');
 export const professoresApi = createResource('professores');
-export const tccsApi = createResource('tccs');
+export const tccsApi = {
+  ...createResource('tccs'),
+  alterarStatus: (id, status) => api.patch(`/tccs/${id}/`, { status }),
+};

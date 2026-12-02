@@ -79,7 +79,7 @@ export default function DataTable({ columns, rows, pageSize = 10, initialSort, o
                 style={onRowClick ? { cursor: 'pointer' } : undefined}
               >
                 {columns.map((col) => (
-                  <td key={col.key} className={col.isAction ? 'actions' : ''} onClick={col.isAction ? (e) => e.stopPropagation() : undefined}>
+                  <td key={col.key} className={col.isAction ? 'actions' : ''} onClick={col.isAction || col.stopClick ? (e) => e.stopPropagation() : undefined}>
                     {col.render ? col.render(row) : row[col.key]}
                   </td>
                 ))}

@@ -1,0 +1,72 @@
+:root {
+  --st-draft: #5b6472;
+  --st-draft-bg: #eceef1;
+  --st-sent: #9a5b00;
+  --st-sent-bg: #fff2d6;
+  --st-approved: #11753a;
+  --st-approved-bg: #ddf4e4;
+  --st-rejected: #b3292a;
+  --st-rejected-bg: #fde4e4;
+}
+
+:root[data-theme='dark'] {
+  --st-draft: #b3bccb;
+  --st-draft-bg: #2a2f37;
+  --st-sent: #f2b544;
+  --st-sent-bg: #3a2f17;
+  --st-approved: #5fd38a;
+  --st-approved-bg: #1b3526;
+  --st-rejected: #f17a7a;
+  --st-rejected-bg: #3d2020;
+}
+
+/* ---------- Status ---------- */
+
+.badge-draft { color: var(--st-draft); background: var(--st-draft-bg); }
+.badge-sent { color: var(--st-sent); background: var(--st-sent-bg); }
+.badge-approved { color: var(--st-approved); background: var(--st-approved-bg); }
+.badge-rejected { color: var(--st-rejected); background: var(--st-rejected-bg); }
+
+.status-select {
+  height: 30px;
+  padding: 0 28px 0 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 14px) 13px, calc(100% - 10px) 13px;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+
+.status-select.badge-draft { background-color: var(--st-draft-bg); }
+.status-select.badge-sent { background-color: var(--st-sent-bg); }
+.status-select.badge-approved { background-color: var(--st-approved-bg); }
+.status-select.badge-rejected { background-color: var(--st-rejected-bg); }
+
+.status-select:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.toolbar-filters {
+  gap: 8px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background: var(--surface-2);
+}
+
+.toolbar-filters .select {
+  flex: 1 1 150px;
+  min-width: 0;
+  height: 34px;
+  font-size: 14px;
+}
+
+.toolbar-filter-icon {
+  color: var(--text-3);
+}
