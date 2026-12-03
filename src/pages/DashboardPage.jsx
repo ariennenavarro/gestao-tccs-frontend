@@ -5,6 +5,8 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  Line,
+  LineChart,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -16,21 +18,30 @@ import { tccsApi } from '../api/client';
 import Icon from '../components/Icon';
 import TccMiniList from '../components/TccMiniList';
 import { Loading, PageHeader } from '../components/ui';
-import { STATUS } from '../constants';
+import { SEMESTRES, STATUS } from '../constants';
 import { useData } from '../context/DataContext';
 
 const AXIS = { fontSize: 12, fill: 'var(--text-3)' };
 
+const DIMENSOES = [
+  { key: 'por_orientador', label: 'Orientador' },
+  { key: 'por_curso', label: 'Curso' },
+  { key: 'por_departamento', label: 'Departamento' },
+  { key: 'por_unidade_academica', label: 'Unidade' },
+];
+
 const toRows = (obj = {}) => Object.entries(obj).map(([name, total]) => ({ name, total }));
 
-function ChartTooltip({ active, payload, label, total }) {
+function ChartTooltip({ active, payload, label, total, format }) {
   if (!active || !payload?.length) return null;
   const item = payload[0];
   const name = label ?? item.name;
   return (
     <div className="chart-tooltip">
       <strong>{name}</strong>
-      {item.value} TCC(s){total ? ` · ${((item.value / total) * 100).toFixed(0)}%` : ''}
+      {format
+        ? format(item.payload)
+        : `${item.value} TCC(s)${total ? ` · ${((item.value / total) * 100).toFixed(0)}%` : ''}`}
     </div>
   );
 }
@@ -62,6 +73,7 @@ export default function DashboardPage() {
   const { tccs } = useData();
   const [stats, setStats] = useState(null);
   const [error, setError] = useState(null);
+  const [dimensao, setDimensao] = useState('por_orientador');
 
   useEffect(() => {
     tccsApi.estatisticas().then(setStats).catch((err) => setError(err.message));
@@ -83,7 +95,27 @@ export default function DashboardPage() {
     [stats]
   );
 
+  // Aprovação = aprovados / (aprovados + reprovados) em cada semestre
+  const aprovacaoRows = useMemo(
+    () =>
+      SEMESTRES.map((sem) => {
+        const doSemestre = tccs.filter((t) => t.semestre_letivo_defesa === sem);
+        const aprovados = doSemestre.filter((t) => t.status === '2').length;
+        const avaliados = aprovados + doSemestre.filter((t) => t.status === '3').length;
+        return { name: sem, aprovados, avaliados, taxa: avaliados ? Math.round((aprovados / avaliados) * 100) : null };
+      }).filter((r) => r.avaliados > 0),
+    [tccs]
+  );
+
   const recentes = useMemo(() => [...tccs].sort((a, b) => b.id - a.id).slice(0, 6), [tccs]);
+
+  const dimensaoRows = useMemo(
+    () =>
+      toRows(stats?.[dimensao])
+        .sort((a, b) => b.total - a.total)
+        .slice(0, 10),
+    [stats, dimensao]
+  );
 
   const tipoRows = useMemo(() => toRows(stats?.por_tipo).sort((a, b) => b.total - a.total), [stats]);
 
@@ -206,7 +238,32 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        <section className="card wide">
+        <section className="card card-body">
+          <div className="card-title">Taxa de aprovação por semestre</div>
+          <div className="chart-box">
+            <ResponsiveContainer>
+              <LineChart data={aprovacaoRows} margin={{ top: 16, right: 16 }}>
+                <CartesianGrid vertical={false} stroke="var(--border)" />
+                <XAxis dataKey="name" tick={AXIS} axisLine={false} tickLine={false} />
+                <YAxis domain={[0, 100]} tick={AXIS} axisLine={false} tickLine={false} width={40} tickFormatter={(v) => `${v}%`} />
+                <Tooltip
+                  content={<ChartTooltip format={(r) => `${r.taxa}% · ${r.aprovados} de ${r.avaliados} avaliados`} />}
+                  cursor={{ stroke: 'var(--border)' }}
+                />
+                <Line
+                  type="linear"
+                  dataKey="taxa"
+                  stroke="var(--series-1)"
+                  strokeWidth={2}
+                  dot={{ r: 4, fill: 'var(--series-1)', stroke: 'var(--surface)', strokeWidth: 2 }}
+                  activeDot={{ r: 6 }}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </section>
+
+        <section className="card">
           <div className="card-body" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 8 }}>
             <div className="card-title" style={{ margin: 0 }}>Cadastrados recentemente</div>
             <Link to="/tccs" className="cell-sub">Ver todos</Link>
@@ -214,6 +271,31 @@ export default function DashboardPage() {
           <TccMiniList tccs={recentes} />
         </section>
 
+        <section className="card card-body wide">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
+            <div className="card-title" style={{ margin: 0 }}>
+              Top 10 por {DIMENSOES.find((d) => d.key === dimensao).label.toLowerCase()}
+            </div>
+            <div className="segmented" role="tablist">
+              {DIMENSOES.map((d) => (
+                <button key={d.key} role="tab" aria-selected={dimensao === d.key} className={dimensao === d.key ? 'active' : ''} onClick={() => setDimensao(d.key)}>
+                  {d.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="chart-box" style={{ height: Math.max(180, dimensaoRows.length * 34) }}>
+            <ResponsiveContainer>
+              <BarChart data={dimensaoRows} layout="vertical" margin={{ left: 10, right: 30 }}>
+                <CartesianGrid horizontal={false} stroke="var(--border)" />
+                <XAxis type="number" tick={AXIS} axisLine={false} tickLine={false} allowDecimals={false} />
+                <YAxis type="category" dataKey="name" tick={AXIS} axisLine={false} tickLine={false} width={220} />
+                <Tooltip content={<ChartTooltip total={total} />} cursor={{ fill: 'var(--surface-2)' }} />
+                <Bar dataKey="total" fill="var(--series-1)" radius={[0, 4, 4, 0]} barSize={20} label={{ position: 'right', fill: 'var(--text-2)', fontSize: 12 }} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </section>
       </div>
     </>
   );
