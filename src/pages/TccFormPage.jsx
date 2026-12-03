@@ -126,9 +126,9 @@ export default function TccFormPage() {
     }));
 
   const handleFile = (f) => {
-    setFile(f);
     const err = validatePdf(f);
     setErrors((e) => ({ ...e, arquivo: err || undefined }));
+    if (!err) setFile(f);
   };
 
   const handleSubmit = async (e) => {

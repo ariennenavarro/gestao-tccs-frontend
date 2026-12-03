@@ -117,7 +117,7 @@ export default function TccDetailPage() {
           </section>
 
           <section className="card">
-            <div className="card-body" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+            <div className="card-body" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
               <div className="card-title" style={{ margin: 0 }}>Documento</div>
               {tcc.arquivo && (
                 <div style={{ display: 'flex', gap: 8 }}>
