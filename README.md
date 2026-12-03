@@ -1,63 +1,84 @@
 # Gestão de TCCs - Front-end
 
-Front-end em React do trabalho prático 2 de Programação Web (GAC116 - UFLA). O sistema consome a API de gestão de TCCs feita em Django REST Framework pelo professor.
+Trabalho prático da disciplina GAC116 - Programação Web (UFLA).
 
-Grupo: Arienne Alves Navarro e Thales Rodrigues Resende
+## Integrantes
+- Arienne Alves Navarro
+- Thales Rodrigues Resende
 
-Backend usado: https://github.com/ariennenavarro/gestao-tccs-backend
+## Descrição
+Front-end de um sistema de gestão de Trabalhos de Conclusão de Curso. A aplicação consome a API REST feita em Django REST Framework disponibilizada pelo professor, permitindo consultar e gerenciar TCCs, alunos, professores, cursos, departamentos e unidades acadêmicas.
 
-## O que tem no sistema
+![Dashboard do sistema](docs/dashboard.png)
 
-- Listagem e busca de TCCs, alunos, professores, cursos, departamentos e unidades acadêmicas
-- Cadastro e edição de TCC com upload do PDF
-- Alteração de status pela lista, pela página do TCC ou arrastando no quadro (Kanban)
-- Filtros na lista de TCCs (status, tipo, semestre, curso e orientador)
-- Dashboard com gráficos usando o endpoint de estatísticas
-- Página de perfil dos alunos e professores
-- Cadastro, edição e exclusão das outras entidades
-- Tema escuro e versão para celular
+O sistema conta com:
+- listagem e busca de todas as entidades, com ordenação e paginação
+- cadastro e edição de TCCs com upload do arquivo em PDF
+- alteração de status pela lista, pela página do TCC ou arrastando no quadro (Kanban)
+- filtros de TCCs por status, tipo, semestre, curso e orientador
+- dashboard com gráficos a partir do endpoint de estatísticas
+- página de perfil dos alunos e professores
+- cadastro, edição e exclusão das demais entidades
+- tema escuro e versão para celular
+
+Backend utilizado: https://github.com/ariennenavarro/gestao-tccs-backend
 
 ## Tecnologias
+- React 19
+- Vite
+- React Router
+- Recharts (gráficos)
+- CSS próprio, sem framework
 
-React + Vite, React Router e Recharts para os gráficos. O CSS foi feito sem framework.
+## Instalação
+É necessário ter o Node.js 20 ou superior e o Python 3.12 ou superior.
 
-## Como rodar
+### Backend
+Clone o repositório do backend e entre na pasta:
+```
+git clone https://github.com/ariennenavarro/gestao-tccs-backend.git
+cd gestao-tccs-backend
+```
 
-Precisa ter Node 20+ e Python 3.12+.
-
-Backend (na pasta do backend):
-
-```bash
+Crie e ative o ambiente virtual:
+```
 python -m venv venv
-source venv/bin/activate   # no Windows: venv\Scripts\activate
+source venv/bin/activate      # Linux/Mac
+venv\Scripts\activate         # Windows
+```
+
+Instale as dependências e crie o banco com os dados iniciais:
+```
 pip install -r requirements.txt
 python manage.py migrate
 python load.py
+```
+
+### Front-end
+Clone o repositório do front-end e entre na pasta:
+```
+git clone https://github.com/ariennenavarro/gestao-tccs-frontend.git
+cd gestao-tccs-frontend
+```
+
+Instale as dependências:
+```
+npm install
+```
+
+Se a API estiver em outro endereço, copie o arquivo `.env.example` para `.env` e altere o `VITE_API_URL`.
+
+## Execução
+Inicie o backend (na pasta do backend):
+```
 python manage.py runserver
 ```
 
-Front-end (nesta pasta, com o backend rodando):
-
-```bash
-npm install
+Em outro terminal, inicie o front-end (na pasta do front-end):
+```
 npm run dev
 ```
 
-Depois é só abrir o endereço que aparecer no terminal (geralmente http://localhost:5173).
-
-Se a API estiver em outro endereço, copie o `.env.example` para `.env` e troque o `VITE_API_URL`.
-
-## Estrutura das pastas
-
-```
-src/
-├── api/         chamadas para a API
-├── components/  componentes reutilizáveis
-├── context/     dados compartilhados e notificações
-├── hooks/
-├── pages/       telas
-├── styles/      CSS separado por parte do sistema
-└── utils/
-```
+A API fica em http://127.0.0.1:8000/api e o sistema em http://localhost:5173
 
 Projeto feito para a disciplina, não é um sistema oficial da UFLA.
