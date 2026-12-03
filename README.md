@@ -1,63 +1,68 @@
-# Gestão de TCCs - Front-end
+# Gestão de TCCs — Front-end
 
-Front-end em React do trabalho prático 2 de Programação Web (GAC116 - UFLA). O sistema consome a API de gestão de TCCs feita em Django REST Framework pelo professor.
+Front-end em **React** do Sistema de Gestão de Trabalhos de Conclusão de Curso, desenvolvido para o Trabalho Prático de GAC116 – Programação Web (UFLA). Consome a API REST em Django REST Framework disponibilizada pelo professor.
 
-Grupo: Arienne Alves Navarro e Thales Rodrigues Resende
+**Grupo:** Arienne Alves Navarro e Thales Rodrigues Resende
 
-Backend usado: https://github.com/ariennenavarro/gestao-tccs-backend
+> Projeto acadêmico de disciplina, não é um sistema oficial da UFLA. O logo e as cores pertencem à Universidade Federal de Lavras.
 
-## O que tem no sistema
+## Funcionalidades
 
-- Listagem e busca de TCCs, alunos, professores, cursos, departamentos e unidades acadêmicas
-- Cadastro e edição de TCC com upload do PDF
-- Alteração de status pela lista, pela página do TCC ou arrastando no quadro (Kanban)
-- Filtros na lista de TCCs (status, tipo, semestre, curso e orientador)
-- Dashboard com gráficos usando o endpoint de estatísticas
-- Página de perfil dos alunos e professores
-- Cadastro, edição e exclusão das outras entidades
-- Tema escuro e versão para celular
+- **Dashboard** com indicadores, gráficos por status, tipo e semestre, taxa de aprovação por semestre, ranking por orientador/curso/departamento/unidade e TCCs cadastrados recentemente
+- **Listagem e busca** de TCCs, alunos, professores, cursos, departamentos e unidades acadêmicas (busca na API quando o endpoint oferece `?search=`), com ordenação e paginação
+- **Filtros** de TCCs por status, tipo, semestre, curso e orientador, refletidos na URL
+- **Cadastro e edição de TCCs** com validação (resumo mínimo, palavras-chave, banca sem professores repetidos) e busca de aluno/professor por nome ou matrícula
+- **Upload de PDF** com arrastar e soltar, validação de tipo e tamanho e barra de progresso
+- **Alteração de status** pela lista, pela página do TCC ou arrastando cards no quadro Kanban, com opção de desfazer
+- **Página do TCC** com visualizador do PDF, banca e orientação
+- **Perfis** de aluno e professor com seus trabalhos, bancas e estatísticas
+- Cadastro, edição e exclusão das demais entidades
+- Tema claro/escuro e layout responsivo
 
 ## Tecnologias
 
-React + Vite, React Router e Recharts para os gráficos. O CSS foi feito sem framework.
+- React 19 + Vite
+- React Router
+- Recharts (gráficos)
+- CSS puro com variáveis (sem framework de UI)
 
-## Como rodar
+## Como executar
 
-Precisa ter Node 20+ e Python 3.12+.
+### 1. Backend
 
-Backend (na pasta do backend):
+No repositório do backend:
 
 ```bash
 python -m venv venv
-source venv/bin/activate   # no Windows: venv\Scripts\activate
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python manage.py migrate
 python load.py
 python manage.py runserver
 ```
 
-Front-end (nesta pasta, com o backend rodando):
+A API fica em `http://127.0.0.1:8000/api/`.
+
+### 2. Front-end
 
 ```bash
 npm install
+cp .env.example .env            # opcional: só se a API estiver em outro endereço
 npm run dev
 ```
 
-Depois é só abrir o endereço que aparecer no terminal (geralmente http://localhost:5173).
+Acesse o endereço exibido no terminal (normalmente `http://localhost:5173`).
 
-Se a API estiver em outro endereço, copie o `.env.example` para `.env` e troque o `VITE_API_URL`.
-
-## Estrutura das pastas
+## Estrutura
 
 ```
 src/
-├── api/         chamadas para a API
-├── components/  componentes reutilizáveis
-├── context/     dados compartilhados e notificações
-├── hooks/
-├── pages/       telas
-├── styles/      CSS separado por parte do sistema
-└── utils/
+├── api/client.js          # chamadas à API (fetch e upload com progresso)
+├── components/            # componentes reutilizáveis (tabela, modal, combobox, upload...)
+├── context/               # dados compartilhados e notificações
+├── hooks/                 # useDebounce, useTheme
+├── pages/                 # telas da aplicação
+├── styles/                # CSS separado por área
+├── utils/
+└── constants.js           # status, tipos, idiomas e semestres
 ```
-
-Projeto feito para a disciplina, não é um sistema oficial da UFLA.
