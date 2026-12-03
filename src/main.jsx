@@ -11,6 +11,7 @@ import './styles/upload.css';
 import './styles/detail.css';
 import './styles/board.css';
 import './styles/dashboard.css';
+import './styles/charts.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
