@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
+import { EmptyState } from './components/ui';
 import { DataProvider } from './context/DataContext';
 import { ToastProvider } from './context/ToastContext';
 import AlunoPage from './pages/AlunoPage';
@@ -31,6 +32,7 @@ export default function App() {
               <Route path="cursos" element={<EntityPage key="cursos" entity="cursos" />} />
               <Route path="departamentos" element={<EntityPage key="departamentos" entity="departamentos" />} />
               <Route path="unidades" element={<EntityPage key="unidades" entity="unidades" />} />
+              <Route path="*" element={<EmptyState title="Página não encontrada" />} />
             </Route>
           </Routes>
         </DataProvider>

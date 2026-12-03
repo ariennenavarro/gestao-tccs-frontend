@@ -12,6 +12,7 @@ import './styles/detail.css';
 import './styles/board.css';
 import './styles/dashboard.css';
 import './styles/charts.css';
+import './styles/responsive.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
