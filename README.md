@@ -1,16 +1,63 @@
-# React + Vite
+# Gestão de TCCs - Front-end
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Front-end em React do trabalho prático 2 de Programação Web (GAC116 - UFLA). O sistema consome a API de gestão de TCCs feita em Django REST Framework pelo professor.
 
-Currently, two official plugins are available:
+Grupo: Arienne Alves Navarro e Thales Rodrigues Resende
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Backend usado: https://github.com/ariennenavarro/gestao-tccs-backend
 
-## React Compiler
+## O que tem no sistema
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Listagem e busca de TCCs, alunos, professores, cursos, departamentos e unidades acadêmicas
+- Cadastro e edição de TCC com upload do PDF
+- Alteração de status pela lista, pela página do TCC ou arrastando no quadro (Kanban)
+- Filtros na lista de TCCs (status, tipo, semestre, curso e orientador)
+- Dashboard com gráficos usando o endpoint de estatísticas
+- Página de perfil dos alunos e professores
+- Cadastro, edição e exclusão das outras entidades
+- Tema escuro e versão para celular
 
-## Expanding the Oxlint configuration
+## Tecnologias
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+React + Vite, React Router e Recharts para os gráficos. O CSS foi feito sem framework.
+
+## Como rodar
+
+Precisa ter Node 20+ e Python 3.12+.
+
+Backend (na pasta do backend):
+
+```bash
+python -m venv venv
+source venv/bin/activate   # no Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python load.py
+python manage.py runserver
+```
+
+Front-end (nesta pasta, com o backend rodando):
+
+```bash
+npm install
+npm run dev
+```
+
+Depois é só abrir o endereço que aparecer no terminal (geralmente http://localhost:5173).
+
+Se a API estiver em outro endereço, copie o `.env.example` para `.env` e troque o `VITE_API_URL`.
+
+## Estrutura das pastas
+
+```
+src/
+├── api/         chamadas para a API
+├── components/  componentes reutilizáveis
+├── context/     dados compartilhados e notificações
+├── hooks/
+├── pages/       telas
+├── styles/      CSS separado por parte do sistema
+└── utils/
+```
+
+Projeto feito para a disciplina, não é um sistema oficial da UFLA.
